@@ -1,9 +1,9 @@
 {
     "name": "__MSG_appName__",
     "short_name": "__MSG_appShortName__",
-    "version": "0.13.1",
-    "author": "Harold Treen",
-    "homepage_url": "https://epub.press/",
+    "version": "1.2.5",
+    "author": "sunxen",
+    "homepage_url": "https://github.com/sunxen/EpubPressX",
     "manifest_version": 3,
     "description": "__MSG_appDescription__",
     "icons": {
@@ -12,8 +12,8 @@
     },
     "default_locale": "en",
     "background": {
-        "service_worker": "build/background.js",
-        "scripts": ["build/background.js"]
+        "service_worker": "build/service.js",
+        "type": "module"
     },
     "browser_specific_settings": {
         "gecko": {
@@ -23,20 +23,19 @@
     },
     "permissions": [
         "tabs",
-        "downloads",
-        "storage",
-        "scripting"
+        "scripting",
+        "downloads"
     ],
     "host_permissions": [
-        "http://*/*",
-        "https://*/*"
+        "http://*/",
+        "https://*/"
     ],
     "action": {
         "default_icon": {
             "20": "images/download-icon-20.png",
             "32": "images/download-icon-32.png"
         },
-        "default_title": "EpubPress",
+        "default_title": "EpubPressX",
         "default_popup": "popup.html"
     }
 }

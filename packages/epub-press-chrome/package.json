@@ -3,10 +3,11 @@
     "main": "index.js",
     "private": true,
     "scripts": {
-        "test": "cross-env ENV=test && open http://localhost:5001/tests && webpack-dev-server",
+        "test": "cross-env ENV=test && open http://localhost:5001/index.html && webpack-dev-server",
         "build": "cross-env ENV=development && webpack",
         "webpackVer": "webpack --version",
         "build-prod": "cross-env NODE_ENV=production && webpack",
+        "package": "node scripts/package.mjs",
         "start": "cross-env ENV=development && webpack --watch --color --progress"
     },
     "repository": {
@@ -20,9 +21,12 @@
     },
     "homepage": "https://github.com/haroldtreen/epub-press-clients#readme",
     "dependencies": {
+        "@extractus/article-extractor": "^8.0.2",
         "bluebird": "^3.7.2",
+        "dayjs": "^1.11.9",
         "epub-press-js": "^0.5.0",
         "jquery": "^3.5.1",
+        "jszip": "^3.10.1",
         "sanitize-filename": "^1.6.1"
     },
     "devDependencies": {
@@ -37,8 +41,8 @@
         "mocha": "^6.2.3",
         "mocha-loader": "^2.0.1",
         "sinon": "^7.5.0",
-        "webpack": "^4.43.0",
-        "webpack-cli": "^3.3.11",
-        "webpack-dev-server": "^3.11.0"
+        "webpack": "^5.88.2",
+        "webpack-cli": "^5.1.4",
+        "webpack-dev-server": "^4.15.2"
     }
 }

@@ -75,22 +75,6 @@ class Browser {
         return Promise.all(htmlPromises);
     }
 
-    static getLocalStorage(fields) {
-        let promise;
-        if (chrome) {
-            promise = new Promise((resolve) => {
-                chrome.storage.local.get(fields, (state) => {
-                    resolve(state);
-                });
-            });
-        }
-        return promise;
-    }
-
-    static setLocalStorage(keyValues) {
-        chrome.storage.local.set(keyValues);
-    }
-
     static sendMessage(...args) {
         chrome.runtime.sendMessage(...args);
     }
@@ -109,6 +93,16 @@ class Browser {
                 cb(request, sender);
             }
         });
+    }
+
+    static async blobToDataUrl(blob) {
+        const buf = await blob.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 1) {
+            binary += String.fromCharCode(bytes[i]);
+        }
+        return `data:${blob.type};base64,${btoa(binary)}`;
     }
 
     static connect(name = 'epub-press') {

@@ -15,7 +15,7 @@ if (process.env.ENV !== 'test') {
         mode: 'production',
         entry: {
             popup: ['./scripts/popup.js'],
-            background: ['./scripts/background.js'],
+            service: ['./scripts/service.js'],
         },
         output: {
             filename: '[name].js',
@@ -39,21 +39,16 @@ if (process.env.ENV !== 'test') {
         resolve: {
             extensions: ['.js'],
             alias: {
-                // Compile epub-press-js from source instead of its prebuilt UMD
-                // bundle, which inlines file-saver and crashes a MV3 service
-                // worker (file-saver touches `document` at import time).
                 'epub-press-js$': path.join(__dirname, '../epub-press-js/epub-press.js'),
-                // The extension downloads via chrome.downloads, never file-saver.
                 'file-saver': path.join(__dirname, 'scripts/file-saver-stub.js'),
             },
+            fallback: {
+              fs: false
+            }
         },
         devServer: {
-            hostname: 'localhost',
-            port: '5000',
-            inline: true,
-        },
-        node: {
-            fs: 'empty',
+            host: 'localhost',
+            port: 5000,
         },
     };
 } else {
@@ -71,16 +66,21 @@ if (process.env.ENV !== 'test') {
             new webpack.DefinePlugin({
                 'process.env.ENV': JSON.stringify(process.env.NODE_ENV || 'test'),
             }),
+            new webpack.ProvidePlugin({
+                process: 'process/browser',
+            }),
         ],
         resolve: {
             extensions: ['.js'],
+            fallback: {
+              fs: false
+            }
         },
         devServer: {
-            port: '5001',
-            inline: true,
-        },
-        node: {
-            fs: 'empty',
+            port: 5001,
+            static: {
+                directory: path.join(__dirname, 'tests'),
+            },
         },
     };
 }

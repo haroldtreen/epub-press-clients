@@ -1,78 +1,92 @@
-<p align="center"><img src="https://cloud.githubusercontent.com/assets/1745854/14191006/397082b2-f75b-11e5-9f5b-6016d069556b.png"/>
-</p>
+[简体中文](README.zh-CN.md)
 
-# epub-press-clients
-> Easy to use clients for building ebooks with [EpubPress](https://epub.press).
+# EpubPressX
+A browser extension that converts web pages into epub/txt e-books. Works on all Chromium-based browsers (Chrome, Brave, Edge, Firefox, etc.); the generated books can be imported into WeChat Reading and other readers.
 
-Backend code can be found in [haroldtreen/epub-press](https://github.com/haroldtreen/epub-press).
+> Note: The EpubPressX already on the Chrome Store is the original author's (haroldtreen) release. This repository is a customized fork (local EPUB generation) and is not yet on the store. To install this version, use "Load unpacked" in Developer Mode — see "Local development" below.
 
-Follow us on [Twitter](https://twitter.com/Epub_Press).
+## Features
 
-## Overview
-EpubPress is a service for stitching articles/blogs/webpages into a customized ebook.
+- Generate **EPUB** or **TXT** e-books from web pages (generated locally, no server needed)
+- Merge multiple tabs into one book
+- Automatic pagination (merges multi-page articles)
+- Automatic table of contents (TOC)
+- Auto-generate book title
+- Custom cover support
+- Option to include or exclude images
+- Strips ad/recommendation links and bare URLs from export, preserving article text, title and author
+- Bilingual UI (English / 简体中文)
+- Firefox compatible (Manifest V3 + gecko settings)
 
-#### 🌟 Benefits 🌟
-EpubPress makes reading the web more enjoyable!
+## Preview
+![Preview](screenshots/1.png)
+![Preview](screenshots/3.png)
 
-- Downloads your articles for offline reading.
-- Books are compatible with all your iPhone, Android, Kindle, Nook, etc.
-- Removes website boilerplate and ads. Just. Clean. Content.
-- Lets you group information together (eg. "News from this week", "Top 10 travel articles").
-- Easy to sharing with friends.
+## How it works
+By packaging files into the epub format as required, an epub file becomes an e-book.
 
-## Packages 📦
+epub format structure
 
-### epub-press-chrome
+```
+--ZIP Container--
+mimetype
+META-INF/
+  container.xml
+OEBPS/
+  content.opf
+  chapter1.xhtml
+  ch1-pic.png
+  css/
+    style.css
+    myfont.otf
+```
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/pnhdnpnnffpijjbnhnipkehhibchdeok.svg?maxAge=2592000)](https://chrome.google.com/webstore/detail/epubpress-read-the-web-of/pnhdnpnnffpijjbnhnipkehhibchdeok)
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/d/pnhdnpnnffpijjbnhnipkehhibchdeok.svg?maxAge=2592000)](https://chrome.google.com/webstore/detail/epubpress-read-the-web-of/pnhdnpnnffpijjbnhnipkehhibchdeok)
+packaging 
 
-Source code for the EpubPress chrome extension. The extension allows you to build ebooks by selecting articles from your currently open tabs.
+```sh
+cd "folder of epub content"
 
-**It is available on the [Chrome Store](https://chrome.google.com/webstore/detail/epubpress/pnhdnpnnffpijjbnhnipkehhibchdeok)**  
+# add mimetype 1st
+zip -0 -X ../file.epub mimetype
 
-See the Readme [here](./packages/epub-press-chrome/README.md)
+# add the rest
+zip -9 -X -r -u ../file.epub *
+```
 
-### epub-press-js
+Reference 
+[wikipedia](https://en.wikipedia.org/wiki/EPUB#Version_3.0.1),
+[w3 standard](https://www.w3.org/TR/epub-33/)
 
-[![npm](https://img.shields.io/npm/v/epub-press-js.svg?maxAge=2592000)](https://www.npmjs.com/package/epub-press-js)
-[![npm](https://img.shields.io/npm/dt/epub-press-js.svg?maxAge=2592000)](https://www.npmjs.com/package/epub-press-js)
+## Local development
 
-A javascript library for creating books with EpubPress.
+```sh
+cd packages/epub-press-chrome
+npm install
+npm run build        # development build
+npm start            # build + watch
+npm run build-prod   # production build
+```
 
-**It is available on [npm](https://www.npmjs.com/package/epub-press-js)**
+Load the unpacked extension:
+1. Run `npm run build` (or `npm run build-prod`)
+2. Open `chrome://extensions`, enable Developer Mode
+3. Click "Load unpacked" and select `packages/epub-press-chrome/app/`
 
-See the Readme [here](./packages/epub-press-js/README.md)
+Run tests:
+```sh
+npm test                              # dev-server + interactive browser tests
+node run-browser-tests.mjs            # headless browser tests (Brave/Chrome)
+node --test node-strip-test.mjs       # Node-native tests
+```
 
-### epub-press-widgets
+## Fork source
+Fork from https://github.com/haroldtreen/epub-press-clients
 
-A set of ready to use widgets for integration by publishers. Give your users the ability to download your content in an ebook.
-
-**Development/release is on the Roadmap.***
-
-See the Readme [here](./packages/epub-press-widgets/README.md)
-
-
-## Roadmap 🛣
-- Widgets.
-- Ability to share your generated creations with others.
-- Custom cover page.
-- Extra metadata (eg. author).
-- Detection for pages with a list of links (eg. OneTab, Feedly, RSS Feeds) and show those links.
-
-Have any awesome ideas? Suggestions? Feature requests? Would love to hear them!  
-feedback@epub.press
-
-## Bug Reporting 🐛
-Create an [issue](https://github.com/haroldtreen/epub-press-clients/issues) in Github.
-
-**OR**
-
-Send a help request to [support@epub.press](mailto:support@epub.press).  
-Please include as much information as possible (eg. version, os, reproduction steps, screenshots)
-
-## Acknowledgements 👏
-
-- Icon created by Picol.org (http://www.picol.org/)
-- Content extraction using `node-readability` (https://www.npmjs.com/package/node-readability)
-- epub construction using `nodepub` (https://www.npmjs.com/package/nodepub)
+The epub files generated by the original project had display issues on WeChat Reading, so a fork was made and some updates were made:
+- Faster and more stable: e-books are created locally, not dependent on the server
+- Fixed EPUB format issues
+- Fixed image positioning issues
+- Can set the cover
+- Can choose whether to include images
+- Automatic pagination and table of contents
+- Strips ad/recommendation links and bare URLs from exported content

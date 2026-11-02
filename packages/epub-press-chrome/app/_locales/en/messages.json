@@ -1,14 +1,129 @@
 {
     "appName": {
-        "message": "EpubPress - Read the web offline",
+        "message": "EpubPressX - Read the web offline",
         "description": "Publish custom eBooks with your favorite web content!"
     },
     "appShortName": {
-        "message": "EpubPress",
+        "message": "EpubPressX",
         "description": "Name of app."
     },
     "appDescription": {
         "message": "Create custom ebooks from your favorite blogs and websites.",
         "description": "Publish custom eBooks with your favorite web content!"
+    },
+    "textMobile": {
+        "message": "Use on mobile",
+        "description": "Use on mobile"
+    },
+    "textTitle": {
+        "message": "Title:",
+        "description": "Title of the book."
+    },
+    "textAutoGenTitle": {
+        "message": "Auto generate title (based on the first selected page)"
+    },
+    "textCover": {
+        "message": "Cover:",
+        "description": "Cover of the book."
+    },
+    "textIncludeImages": {
+        "message": "Include Images",
+        "description": "Include images in the book."
+    },
+    "textFormat": {
+        "message": "Format:",
+        "description": "File format of the exported book."
+    },
+    "textSelectPages": {
+        "message": "Select pages for your book:",
+        "description": "Select pages to include in the book."
+    },
+    "textSelectAll": {
+        "message": "Select All",
+        "description": "Select all items."
+    },
+    "textSelectNone": {
+        "message": "Select None",
+        "description": "Select no items."
+    },
+    "textDownload": {
+        "message": "Download",
+        "description": "Download the book."
+    },
+    "textNoItems": {
+        "message": "No articles selected!",
+        "description": "No items selected."
+    },
+    "textPaginationSummaryAll": {
+        "message": "$PAGES$ pages merged from $COUNT$ source(s).",
+        "description": "Pagination summary shown after a successful export when every section completed.",
+        "placeholders": {
+            "pages": {
+                "content": "$1"
+            },
+            "count": {
+                "content": "$2"
+            }
+        }
+    },
+    "textPaginationSummaryStopped": {
+        "message": "$TITLE$: merged $PAGES$ page(s), stopped: $REASON$.",
+        "description": "Pagination summary shown after an export when at least one section stopped early.",
+        "placeholders": {
+            "title": {
+                "content": "$1"
+            },
+            "pages": {
+                "content": "$2"
+            },
+            "reason": {
+                "content": "$3"
+            }
+        }
+    },
+    "textPaginationStopComplete": {
+        "message": "complete",
+        "description": "Pagination stop reason: the article ended naturally."
+    },
+    "textPaginationStopPageLimit": {
+        "message": "page limit reached",
+        "description": "Pagination stop reason: the maximum page count was reached."
+    },
+    "textPaginationStopAlreadyVisited": {
+        "message": "already visited",
+        "description": "Pagination stop reason: the next page URL was already visited."
+    },
+    "textPaginationStopHttpError": {
+        "message": "HTTP error",
+        "description": "Pagination stop reason: the next page returned an HTTP error status."
+    },
+    "textPaginationStopEmptyPage": {
+        "message": "empty page",
+        "description": "Pagination stop reason: the next page produced no article content."
+    },
+    "textPaginationStopDuplicatePage": {
+        "message": "duplicate page",
+        "description": "Pagination stop reason: the next page duplicated the previous page."
+    },
+    "textPaginationStopFetchFailed": {
+        "message": "fetch failed",
+        "description": "Pagination stop reason: fetching the next page failed."
+    },
+    "textPaginationStopNoArticle": {
+        "message": "no article",
+        "description": "Pagination stop reason: no article could be extracted for the section."
+    },
+    "textPaginationStopTimeout": {
+        "message": "timed out",
+        "description": "Pagination stop reason: fetching the next page timed out."
+    },
+    "textGenerateFailed": {
+        "message": "Export failed: $ERROR$",
+        "description": "Shown when book generation throws an unexpected error.",
+        "placeholders": {
+            "error": {
+                "content": "$1"
+            }
+        }
     }
 }
